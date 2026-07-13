@@ -4,6 +4,12 @@ const app = express();
 
 app.use(express.json()); // garante que o body seja interpretado como JSON
 
+// rota raiz para evitar "Cannot GET /"
+app.get('/', (req, res) => {
+  res.send("API Oficinamecanica está online 🚀");
+});
+
+// rota POST para somar valores
 app.post('/somar-valores', (req, res) => {
   const { valores } = req.body;
 
@@ -18,7 +24,8 @@ app.post('/somar-valores', (req, res) => {
   res.json({ resultado: soma });
 });
 
-app.listen(3000, () => {
-  console.log('Servidor rodando na porta 3000');
+// porta dinâmica para Render/Heroku/etc.
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log(`Servidor rodando na porta ${PORT}`);
 });
-
